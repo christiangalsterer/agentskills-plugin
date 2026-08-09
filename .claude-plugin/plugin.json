@@ -1,0 +1,9 @@
+{
+  "name": "agentskills-plugin",
+  "version": "1.0.0",
+  "description": "Plugin providing commands and skills to create and manage Agent Skills following the agentskills.io specification.",
+  "author": {
+    "name": "Christian Galsterer"
+  },
+  "license": "MIT"
+}
