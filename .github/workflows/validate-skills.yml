@@ -1,37 +1,19 @@
-name: Validate Skills
+name: Continuous Integration
 
 on:
   push:
     paths:
       - 'commands/**'
       - 'skills/**'
-      - '.github/workflows/validate-skills.yml'
+      - '.github/workflows/**'
   pull_request:
-    paths:
-      - 'commands/**'
-      - 'skills/**'
-      - '.github/workflows/validate-skills.yml'
+    branches:
+      - 'main'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  validate-skills:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
-
-      - name: Run skillscheck
-        run: uvx skillscheck ./skills
-
-      - name: Run skills-ref validate
-        run: |
-          failed=0
-          for skill in ./skills/*/; do
-            uvx --from "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref" skills-ref validate "$skill" || failed=1
-          done
-          exit $failed
+  ci:
+    uses: christiangalsterer/github-actions/.github/workflows/claude_code_plugins_ci.yaml@main
